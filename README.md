@@ -12,6 +12,8 @@ Amaç: projeyi hostinge atıp temel akışları doğrudan çalıştırmak.
 - AI queue endpoint + failover orchestrator + retry_count
 - Çoklu görsel upload (MIME kontrol, max dosya limiti, WebP dönüşüm, watermark)
 - Scheduled post ve AI task cron workerları
+- Health check endpoint (`/health`)
+- Basit admin kullanıcı yönetim endpointleri
 - Otomatik installer + root super admin seed
 - Apache rewrite (`.htaccess`) ile `public/index.php` routing
 
@@ -71,6 +73,11 @@ Dönen:
 Tüm POST çağrılarında body içinde CSRF alanı gönderin:
 - field adı: `CSRF_TOKEN_NAME` (`_token`)
 - value: `/api/csrf-token` çıktısındaki token
+
+### Admin (admin / super_admin)
+- `GET /api/admin/users`
+- `POST /api/admin/user/status`
+  - alanlar: `_token`, `user_id`, `status(active|passive|banned)`
 
 ### AI
 - `POST /api/ai/queue`

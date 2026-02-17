@@ -60,7 +60,11 @@ final class UploadService
             $imagick->clear();
             $imagick->destroy();
         } else {
-            if (!move_uploaded_file($tmpFile, $targetPath)) {
+            if (is_uploaded_file($tmpFile)) {
+                if (!move_uploaded_file($tmpFile, $targetPath)) {
+                    throw new RuntimeException('Failed to store uploaded file');
+                }
+            } elseif (!copy($tmpFile, $targetPath)) {
                 throw new RuntimeException('Failed to store uploaded file');
             }
         }
